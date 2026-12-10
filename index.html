@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Care</title>
+<meta name="description" content="Jonathan Care: analyst, composer and builder. Creating coherent patterns in risk, in sound and in systems.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jonathan.care/">
+<meta property="og:title" content="Jonathan Care">
+<meta property="og:description" content="Creating coherent patterns in risk, in sound and in systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathan.care/">
+<link rel="me" href="https://github.com/arashiyama">
+<link rel="me" href="https://www.linkedin.com/in/computercrime">
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --ink: #1c1a17;
+    --muted: #645e55;
+    --rule: #d9d3c7;
+    --accent: #8a3b12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --ink: #ece7dc;
+      --muted: #a59e91;
+      --rule: #34312a;
+      --accent: #e0a26f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 10vh, 7rem) 1.5rem 3rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .thread {
+    margin: 1.25rem 0 0;
+    max-width: 30ch;
+    font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .facets {
+    margin-top: clamp(3rem, 9vh, 6rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+  }
+  @media (max-width: 48rem) {
+    .facets { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
+    .facets section { padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
+  }
+  h2 {
+    margin: 0 0 0.15rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .material {
+    margin: 0 0 0.9rem;
+    font-size: 1.45rem;
+    line-height: 1.25;
+  }
+  section p { margin: 0 0 0.9rem; }
+  .role { color: var(--muted); }
+  ul.links {
+    list-style: none;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+  }
+  ul.links li { margin: 0.3rem 0; }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  a:hover { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  ul.links a::after { content: " \2192"; color: var(--accent); }
+  footer {
+    margin-top: clamp(3rem, 8vh, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Jonathan Care</h1>
+    <p class="thread">Creating coherent patterns in risk, in sound and in systems.</p>
+  </header>
+
+  <div class="facets">
+    <section aria-labelledby="research">
+      <h2 id="research">Research</h2>
+      <p class="material">Patterns in markets and risk.</p>
+      <p class="role">Lead Analyst and Practice Lead AI at KuppingerCole Analysts.</p>
+      <p>Identity and access management, non-human identity, agentic AI security, fraud and payments.</p>
+      <ul class="links">
+        <li><a href="https://www.kuppingercole.com/people/care">Analyst profile</a></li>
+        <li><a href="https://www.kuppingercole.com/blog/care">Published writing</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="music">
+      <h2 id="music">Music</h2>
+      <p class="material">Patterns in sound.</p>
+      <p class="role">Composer and songwriter.</p>
+      <p>Made without AI. Music is communication from one human heart to another.</p>
+      <ul class="links">
+        <li><a href="https://jonathancare.bandcamp.com/">Listen on Bandcamp</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">Code</h2>
+      <p class="material">Patterns in systems.</p>
+      <p class="role">Builder of open-source tools.</p>
+      <p>MCP servers and small utilities, built in the open.</p>
+      <ul class="links">
+        <li><a href="https://github.com/arashiyama">Projects on GitHub</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>Contact: <a href="https://www.linkedin.com/in/computercrime">LinkedIn</a></span>
+    <span>Support the music and code: <a href="https://ko-fi.com/W5D52C410W">Ko-fi</a></span>
+  </footer>
+</main>
+</body>
+</html>
