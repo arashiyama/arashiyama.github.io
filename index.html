@@ -156,13 +156,20 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.6rem 2rem;
-    padding-top: 1.4rem;
+    align-items: flex-end;
+    gap: 1.5rem 3rem;
+    padding-top: 1.8rem;
     font-family: var(--mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
     color: var(--muted);
   }
+  footer .sub { margin: 0 0 0.7rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { display: grid; grid-template-columns: 17rem auto; justify-content: start; gap: 0 1rem; margin: 0.45rem 0; }
+  footer li a { justify-self: start; }
+  footer .support { margin: 0 0 0.45rem; }
+  @media (max-width: 34rem) { footer li { grid-template-columns: 1fr; margin: 0.8rem 0; } }
   @media (max-width: 52rem) {
     .facets section { grid-template-columns: 1fr; gap: 1rem; }
     .tag { display: flex; align-items: center; justify-content: space-between; }
@@ -235,8 +242,16 @@
   </div>
 
   <footer class="rise" style="--i:7">
-    <span>Contact: <a href="https://www.linkedin.com/in/computercrime">LinkedIn</a></span>
-    <span>Support the music and code: <a href="https://ko-fi.com/W5D52C410W">Ko-fi</a></span>
+    <div class="contact">
+      <p class="sub">Contact</p>
+      <ul>
+        <li><span>Analyst inquiries and briefings</span> <a href="https://www.kuppingercole.com/contact">KuppingerCole</a></li>
+        <li><span>Music and licensing</span> <a href="https://jonathancare.bandcamp.com/">Bandcamp</a></li>
+        <li><span>Code</span> <a href="https://github.com/arashiyama">GitHub</a></li>
+        <li><span>Everything else</span> <a href="https://www.linkedin.com/in/computercrime">LinkedIn</a></li>
+      </ul>
+    </div>
+    <p class="support">Support the music and code: <a href="https://ko-fi.com/W5D52C410W">Ko-fi</a></p>
   </footer>
 </main>
 </body>
