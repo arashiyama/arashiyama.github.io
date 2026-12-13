@@ -258,5 +258,57 @@
     <p class="support">Support the music and code: <a href="https://ko-fi.com/W5D52C410W">Ko-fi</a></p>
   </footer>
 </main>
+<script>
+/* Hero motion. The static field stays as drawn without JS or with reduced motion. */
+(() => {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const raf = (f) => requestAnimationFrame(f);
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  /* HERO: marks drift as noise on the left and lock into a travelling wave on the right.
+     On load the coherence sweeps in; the pointer pulls nearby noise into order. */
+  const svg = document.querySelector(".field");
+  if (svg) {
+    const marks = [...svg.querySelectorAll("line")].map((el) => {
+      const x1 = +el.getAttribute("x1"), y1 = +el.getAttribute("y1"), x2 = +el.getAttribute("x2"), y2 = +el.getAttribute("y2");
+      const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+      return { el, cx, cy, h: Math.hypot(x2 - x1, y2 - y1) / 2, a0: Math.atan2(y2 - y1, x2 - x1),
+        op: +(el.getAttribute("opacity") || 1), coh: smooth(380, 1000, cx), seed: Math.random() * 6.283 };
+    });
+    let px = -1e4, py = -1e4, pull = 0, want = 0, visible = true, start = null, running = false;
+    const go = () => { if (!running && visible && !document.hidden) { running = true; raf(frame); } };
+    svg.addEventListener("pointermove", (e) => {
+      const m = svg.getScreenCTM(); if (!m) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      px = p.x; py = p.y; want = 1;
+    });
+    svg.addEventListener("pointerleave", () => { want = 0; });
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; go(); }).observe(svg);
+    function frame(now) {
+      if (!visible || document.hidden) { running = false; return; }
+      if (start === null) start = now;
+      const t = now / 1000, intro = smooth(0, 1, (now - start) / 2400);
+      pull += (want - pull) * 0.08;
+      for (const m of marks) {
+        const target = 0.42 * Math.sin(m.cx / 70 - t * 0.9 + m.cy / 55);
+        const noise = m.a0 + 0.3 * Math.sin(t * 0.6 + m.seed);
+        const dx = m.cx - px, dy = m.cy - py;
+        const p = pull * Math.exp(-(dx * dx + dy * dy) / 9000);
+        const k = m.coh * intro + (1 - m.coh * intro) * p;
+        let d = target - noise; d -= Math.PI * Math.round(d / Math.PI); /* marks are undirected */
+        const a = noise + d * k, c = Math.cos(a) * m.h, s = Math.sin(a) * m.h;
+        const e = m.el;
+        e.setAttribute("x1", (m.cx - c).toFixed(1)); e.setAttribute("y1", (m.cy - s).toFixed(1));
+        e.setAttribute("x2", (m.cx + c).toFixed(1)); e.setAttribute("y2", (m.cy + s).toFixed(1));
+        e.setAttribute("opacity", (m.op + (1 - m.op) * p * 0.8).toFixed(2));
+      }
+      raf(frame);
+    }
+    document.addEventListener("visibilitychange", go);
+    go();
+  }
+})();
+</script>
+</main>
 </body>
 </html>
